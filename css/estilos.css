@@ -1,0 +1,763 @@
+* {
+    box-sizing: border-box;
+    margin:0;
+    padding:0;
+}
+
+html,
+body {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.tarjeta {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background-image: linear-gradient(
+        to bottom,
+        #0B132B 35%,
+        #1C2541 90%,
+        #1A3A28
+    );
+}
+
+/*Aurora*/
+
+.tarjeta__aurora,
+.tarjeta__bandas {
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    width: 650px;
+    height: 230px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.tarjeta__aurora {
+    z-index: 0;
+
+    background:
+        radial-gradient(ellipse at 35% 50%,rgba(57, 255, 182, 0.65),transparent 65%),
+        radial-gradient(ellipse at 70% 40%,rgba(0, 217, 208, 0.55),transparent 65%),
+        radial-gradient(ellipse at 85% 45%, rgba(150, 112, 255, 0.5),transparent 60%);
+    filter: blur(25px);
+    opacity: 0.8;
+    animation: movimiento-aurora 8s ease-in-out infinite alternate;
+}
+
+@keyframes movimiento-aurora {
+    from {
+        transform: scale(1) translateX(0);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: scale(1.2) translateX(-30px);
+        opacity: 1;
+    }
+}
+
+.tarjeta__bandas {
+    z-index: 0;
+
+    background: linear-gradient(105deg,transparent 10%,
+        rgba(57, 255, 182, 0.5) 18%,transparent 25%,
+        rgba(0, 217, 208, 0.45) 43%,transparent 51%,
+        rgba(150, 112, 255, 0.4) 68%, transparent 76%);
+    filter: blur(12px);
+    opacity: 0.75;
+    transform: rotate(-9deg) skewX(-22deg);
+    animation: bandas-aurora 10s ease-in-out infinite alternate;
+}
+
+@keyframes bandas-aurora {
+    from {
+        transform: rotate(-9deg) skewX(-22deg) translateX(0);
+        opacity: 0.6;
+    }
+
+    to {
+        transform: rotate(-5deg) skewX(-18deg) translateX(-20px);
+        opacity: 0.9;
+    }
+}
+
+/*Título */
+
+.tarjeta__titulo {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: max-content;
+    max-width: 95%;
+    margin: 0;
+    color: white;
+    font-size: 40px;
+    text-align: center;
+    white-space: nowrap;
+    transition: text-shadow 2s ease;
+}
+
+.tarjeta__titulo:hover {
+    text-shadow: 5px 0 4px #efb810;
+}
+
+/* Instituto y edificio*/
+
+.tarjeta__edificio {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    z-index: 1;
+
+    width: 95%;
+    max-width: 1200px;
+}
+
+.tarjeta__instituto {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    height: auto;
+}
+
+/*Puertas*/
+
+.tarjeta__puertas {
+    position: absolute;
+    top: 48%;
+    left: 36%;
+
+    display: flex;
+    width: 28%;
+    height: 33%;
+
+    overflow: hidden;
+    perspective: 1000px;
+    z-index: 3;
+}
+
+.tarjeta__puerta {
+    flex: 1;
+
+    background: rgba(15, 30, 48, 0.25);
+    border: 1px solid rgba(220, 235, 255, 0.25);
+
+    transition: transform 1.5s ease-in-out;
+}
+
+.tarjeta--abierta .tarjeta__puerta--izquierda {
+    transform: rotateY(-100deg);
+}
+
+.tarjeta--abierta .tarjeta__puerta--derecha {
+    transform: rotateY(100deg);
+}
+
+/*Botón*/
+
+.tarjeta__boton {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    z-index: 6;
+
+    width: 150px;
+    min-height: 50px;
+    padding: 8px;
+
+    background: white;
+    border: 2px dotted #efb810;
+    border-radius: 50px;
+
+    box-shadow: 1px 2px 10px #efb810;
+
+    transition:
+        background 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.tarjeta__boton-texto {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.tarjeta__boton:hover,
+.tarjeta__boton:focus-visible {
+    background: #efb810;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+/*Nieve*/
+
+.tarjeta__nieve {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.tarjeta__nieve span {
+    position: absolute;
+    top: -20px;
+
+    width: 7px;
+    height: 7px;
+
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+
+    animation: caer-nieve linear infinite;
+}
+
+/* Posición y velocidad de los copos */
+
+.tarjeta__nieve span:nth-child(1) {
+    left: 5%;
+    animation-duration: 5s;
+}
+
+.tarjeta__nieve span:nth-child(2) {
+    left: 15%;
+    animation-duration: 8s;
+    animation-delay: 2s;
+}
+
+.tarjeta__nieve span:nth-child(3) {
+    left: 25%;
+    animation-duration: 10s;
+    animation-delay: 4s;
+}
+
+.tarjeta__nieve span:nth-child(4) {
+    left: 35%;
+    animation-duration: 9s;
+    animation-delay: 1s;
+}
+
+.tarjeta__nieve span:nth-child(5) {
+    left: 45%;
+    animation-duration: 13s;
+    animation-delay: 3s;
+}
+
+.tarjeta__nieve span:nth-child(6) {
+    left: 55%;
+    animation-duration: 11s;
+    animation-delay: 5s;
+}
+
+.tarjeta__nieve span:nth-child(7) {
+    left: 65%;
+    animation-duration: 5s;
+    animation-delay: 2s;
+}
+
+.tarjeta__nieve span:nth-child(8) {
+    left: 75%;
+    animation-duration: 12s;
+    animation-delay: 4s;
+}
+
+.tarjeta__nieve span:nth-child(9) {
+    left: 85%;
+    animation-duration: 10s;
+    animation-delay: 1s;
+}
+
+.tarjeta__nieve span:nth-child(10) {
+    left: 95%;
+    animation-duration: 5s;
+    animation-delay: 3s;
+}
+
+.tarjeta__nieve span:nth-child(11) {
+    left: 40%;
+    animation-duration: 10s;
+    animation-delay: 6s;
+}
+
+.tarjeta__nieve span:nth-child(12) {
+    left: 90%;
+    animation-duration: 8s;
+    animation-delay: 5s;
+}
+
+@keyframes caer-nieve {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Acumulación de nieve */
+
+.tarjeta__nieve::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(to bottom,#ffffff,#eef5ff);
+    border-radius: 50% 50% 0 0;
+    animation: acumular-nieve 20s ease-out forwards;
+}
+
+@keyframes acumular-nieve {
+    from {
+        height: 0;
+    }
+
+    to {
+        height: 40px;
+    }
+}
+
+
+/* Estrellas*/
+.tarjeta__estrellas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.tarjeta__estrellas span {
+    position: absolute;
+    background: rgb(233, 231, 85);
+    border-radius: 50%;
+}
+
+/* Posición de las estrellas */
+
+.tarjeta__estrellas span:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    width: 4px;
+    height: 4px;
+    animation-delay: 0s;
+}
+
+.tarjeta__estrellas span:nth-child(2) {
+    top: 20%;
+    left: 25%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 0.5s;
+}
+
+.tarjeta__estrellas span:nth-child(3) {
+    top: 15%;
+    left: 45%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 1s;
+}
+
+.tarjeta__estrellas span:nth-child(4) {
+    top: 30%;
+    left: 60%;
+    width: 4px;
+    height: 4px;
+    animation-delay: 1.5s;
+}
+
+.tarjeta__estrellas span:nth-child(5) {
+    top: 12%;
+    left: 75%;
+    width: 6px;
+    height: 6px;
+    animation-delay: 2s;
+}
+
+.tarjeta__estrellas span:nth-child(6) {
+    top: 35%;
+    left: 85%;
+    width: 4px;
+    height: 4px;
+    animation-delay: 0.5s;
+}
+
+.tarjeta__estrellas span:nth-child(7) {
+    top: 40%;
+    left: 15%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 2s;
+}
+
+.tarjeta__estrellas span:nth-child(8) {
+    top: 25%;
+    left: 90%;
+    width: 4px;
+    height: 4px;
+    animation-delay: 2s;
+}
+
+.tarjeta__estrellas span:nth-child(9) {
+    top: 45%;
+    left: 40%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 1.5s;
+}
+
+.tarjeta__estrellas span:nth-child(10) {
+    top: 8%;
+    left: 55%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 1s;
+}
+
+/* Animación de parpadeo */
+
+@keyframes parpadear {
+    0% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+    50% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Solo parpadean al abrir la tarjeta */
+
+.tarjeta--abierta .tarjeta__estrellas span {
+    animation: parpadear 3s ease-in-out infinite;
+}
+
+
+/*Pizarra y mensaje*/
+
+
+.tarjeta__mensaje {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 70%;
+    max-width: 650px;
+    padding: 35px;
+    background: #263d35;
+    border: 10px solid #806044;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition:opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+
+.tarjeta__mensaje--visible {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 1.5s, 0s;
+}
+#botonMute {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+}
+/* Subtítulo */
+
+.tarjeta__subtitulo {
+    display: block;
+
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #D4AF37;
+
+    margin-bottom: 20px;
+}
+
+/* Texto principal */
+
+.tarjeta__mensaje p {
+    line-height: 1.5;
+}
+
+/* Eslogan */
+
+.tarjeta__eslogan {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: bold;
+    font-style: italic;
+    color: #D4AF37;
+    margin-top: 15px;
+}
+
+/* Felicitación */
+
+.tarjeta__felicitacion {
+    display: inline-block;
+
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #D4AF37;
+
+    margin-top: 20px;
+}
+
+/* Firma */
+
+.tarjeta__firma {
+    display: inline-block;
+
+    font-size: 0.9rem;
+    color: #F5F2E9;
+
+    margin-top: 15px;
+}
+/* Botones compartir */
+
+.compartir {
+    text-align: center;
+    padding: 20px;
+}
+
+.compartir button,
+.compartir a {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/*creditos*/ 
+.creditos {
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+    color: rgb(0, 0, 0);
+}
+
+/* Móviles */
+
+@media screen and (max-width: 600px) {
+
+    .tarjeta__titulo {
+        top: 70px;
+        font-size: 28px;
+    }
+
+    .tarjeta__edificio {
+        width: 100%;
+    }
+
+    .tarjeta__boton {
+        bottom: 20px;
+        width: 150px;
+        min-height: 45px;
+    }
+
+    .tarjeta__mensaje {
+        top: 43%;
+        width: 90%;
+        max-width: 340px;
+        padding: 12px;
+        border-width: 5px;
+    }
+
+    .tarjeta__mensaje p {
+        font-size: 0.78rem;
+        line-height: 1.25;
+        margin: 6px 0;
+    }
+
+    .tarjeta__subtitulo {
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+    }
+
+    .tarjeta__eslogan {
+        font-size: 0.85rem;
+        margin-top: 6px;
+    }
+
+    .tarjeta__felicitacion {
+        font-size: 1.6rem;
+        margin-top: 8px;
+    }
+
+    .tarjeta__firma {
+        font-size: 0.7rem;
+        margin-top: 5px;
+    }
+
+    .tarjeta__aurora,
+    .tarjeta__bandas {
+        top: 10px;
+        right: -15%;
+        width: 100%;
+        height: 200px;
+    }
+
+    .tarjeta__nieve::after {
+        animation-name: acumular-nieve-movil;
+    }
+
+    /* Estrellas alrededor de la pizarra */
+
+    .tarjeta__estrellas span:nth-child(1) {
+        top: 28%;
+        left: 6%;
+    }
+
+    .tarjeta__estrellas span:nth-child(2) {
+        top: 35%;
+        left: 92%;
+    }
+
+    .tarjeta__estrellas span:nth-child(3) {
+        top: 55%;
+        left: 4%;
+    }
+
+    .tarjeta__estrellas span:nth-child(4) {
+        top: 65%;
+        left: 94%;
+    }
+
+    .tarjeta__estrellas span:nth-child(5) {
+        top: 75%;
+        left: 5%;
+    }
+
+    .tarjeta__estrellas span:nth-child(6) {
+        top: 25%;
+        left: 93%;
+    }
+}
+
+/*Tablets*/
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    .tarjeta__titulo {
+        top: 100px;
+        font-size: 34px;
+    }
+
+    .tarjeta__edificio {
+        width: 100%;
+    }
+
+    .tarjeta__boton {
+        bottom: 30px;
+    }
+
+    .tarjeta__mensaje {
+        width: 80%;
+        max-width: 550px;
+        padding: 25px;
+    }
+
+    .tarjeta__subtitulo {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+
+    .tarjeta__mensaje p {
+        font-size: 0.9rem;
+        line-height: 1.35;
+    }
+
+    .tarjeta__eslogan {
+        font-size: 1rem;
+    }
+
+    .tarjeta__felicitacion {
+        font-size: 2rem;
+    }
+
+    .tarjeta__aurora,
+    .tarjeta__bandas {
+        width: 450px;
+        height: 190px;
+        right: -5%;
+    }
+
+    .tarjeta__nieve::after {
+        animation-name: acumular-nieve-movil;
+    }
+
+    /* Estrellas alrededor de la pizarra */
+
+    .tarjeta__estrellas span:nth-child(1) {
+        top: 28%;
+        left: 6%;
+    }
+
+    .tarjeta__estrellas span:nth-child(2) {
+        top: 35%;
+        left: 92%;
+    }
+
+    .tarjeta__estrellas span:nth-child(3) {
+        top: 55%;
+        left: 4%;
+    }
+
+    .tarjeta__estrellas span:nth-child(4) {
+        top: 65%;
+        left: 94%;
+    }
+
+    .tarjeta__estrellas span:nth-child(5) {
+        top: 75%;
+        left: 5%;
+    }
+
+    .tarjeta__estrellas span:nth-child(6) {
+        top: 25%;
+        left: 93%;
+    }
+}
+/*nieve movil y tablet*/
+@keyframes acumular-nieve-movil {
+    from {
+        height: 0;
+    }
+
+    to {
+        height: 12px;
+    }
+}
+
