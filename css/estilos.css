@@ -609,6 +609,7 @@ body {
         bottom: 20px;
         width: 150px;
         min-height: 45px;
+        color:black;
     }
 
     .tarjeta__mensaje {
